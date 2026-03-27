@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Dental Sonrisa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0f2d5e', light: '#1a3f7a' },
+            teal: { DEFAULT: '#0eb5b5', light: '#17d4d4' },
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="w-full max-w-sm">
+
+    <div class="text-center mb-8">
+      <div class="w-14 h-14 rounded-full bg-gradient-to-br from-teal to-navy flex items-center justify-center mx-auto mb-3">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C9.5 2 7.5 3.5 6.5 5.5C5.5 3.5 3.5 2 1 2v2c2.2 0 4 1.8 4 4 0 4.4 3.1 8 7 8s7-3.6 7-8c0-2.2 1.8-4 4-4V2c-2.5 0-4.5 1.5-5.5 3.5C16.5 3.5 14.5 2 12 2z"/>
+        </svg>
+      </div>
+      <h1 class="text-2xl font-bold text-navy">Dental<span class="text-teal">Sonrisa</span></h1>
+      <p class="text-gray-500 text-sm mt-1">Panel de administración</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <h2 class="text-lg font-bold text-gray-800 mb-6">Iniciar sesión</h2>
+
+      <form method="POST" action="/admin/login" class="space-y-4">
+
+        <div>
+          <label for="password" class="block mb-1.5 text-sm font-semibold text-gray-700">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            autofocus
+            placeholder="••••••••"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-teal focus:border-teal block w-full p-2.5" />
+        </div>
+
+        <!-- alerta de error -->
+        <div id="error-msg" class="hidden flex items-center p-3 text-sm text-red-800 rounded-lg bg-red-50 border border-red-300" role="alert">
+          <svg class="flex-shrink-0 w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+          </svg>
+          Contraseña incorrecta.
+        </div>
+
+        <button type="submit"
+          class="w-full text-white bg-gradient-to-r from-teal to-navy hover:from-teal-light hover:to-navy-light font-semibold rounded-lg py-2.5 text-sm transition-all">
+          Entrar
+        </button>
+
+      </form>
+    </div>
+
+    <p class="text-center text-xs text-gray-400 mt-6">Solo acceso autorizado · Dental Sonrisa</p>
+  </div>
+
+  <script>
+    // mostrar error si la URL trae ?error=1
+    if (new URLSearchParams(window.location.search).get('error')) {
+      document.getElementById('error-msg').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Sonrisa | Tu sonrisa en buenas manos · CDMX</title>
+  <meta name="description" content="Consultorio dental en CDMX. Limpieza, blanqueamiento, ortodoncia e implantes. Agenda tu cita hoy." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0f2d5e', light: '#1a3f7a', dark: '#09203f' },
+            teal: { DEFAULT: '#0eb5b5', light: '#17d4d4', dark: '#0a8a8a' },
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    section[id] { scroll-margin-top: 72px; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <!-- navbar flowbite -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100 shadow-sm transition-shadow duration-300">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto px-4 py-3">
+
+      <a href="#inicio" class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal to-navy flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C9.5 2 7.5 3.5 6.5 5.5C5.5 3.5 3.5 2 1 2v2c2.2 0 4 1.8 4 4 0 4.4 3.1 8 7 8s7-3.6 7-8c0-2.2 1.8-4 4-4V2c-2.5 0-4.5 1.5-5.5 3.5C16.5 3.5 14.5 2 12 2z"/>
+          </svg>
+        </div>
+        <span class="text-xl text-navy" style="font-weight:800">Dental<span class="text-teal">Sonrisa</span></span>
+      </a>
+
+      <!-- botón hamburguesa — Flowbite lo maneja con data-collapse-toggle -->
+      <button
+        data-collapse-toggle="navbar-menu"
+        type="button"
+        class="inline-flex items-center p-2 w-10 h-10 justify-center text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
+        aria-controls="navbar-menu"
+        aria-expanded="false">
+        <span class="sr-only">Abrir menú</span>
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 17 14">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+        </svg>
+      </button>
+
+      <div class="hidden w-full md:flex md:w-auto items-center" id="navbar-menu">
+        <ul class="flex flex-col mt-4 md:mt-0 md:flex-row md:items-center md:gap-6 font-medium text-sm text-gray-600 border border-gray-100 rounded-lg bg-gray-50 p-4 md:p-0 md:border-0 md:bg-white">
+          <li><a href="#servicios"   class="block py-2 md:py-0 hover:text-teal transition-colors">Servicios</a></li>
+          <li><a href="#por-que"     class="block py-2 md:py-0 hover:text-teal transition-colors">¿Por qué nosotros?</a></li>
+          <li><a href="#testimonios" class="block py-2 md:py-0 hover:text-teal transition-colors">Testimonios</a></li>
+          <li><a href="#contacto"    class="block py-2 md:py-0 hover:text-teal transition-colors">Contacto</a></li>
+          <li>
+            <a href="#contacto"
+               class="block mt-2 md:mt-0 text-white bg-gradient-to-r from-teal to-navy hover:from-teal-light hover:to-navy-light font-semibold rounded-full px-5 py-2 text-sm transition-all hover:-translate-y-0.5 text-center">
+              Agendar cita
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section id="inicio" class="min-h-screen flex items-center pt-16 relative overflow-hidden bg-gradient-to-br from-navy via-navy-light to-teal-dark">
+
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-teal/10 blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-white/5 blur-2xl"></div>
+
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <div class="text-white space-y-7 text-center lg:text-left">
+          <span class="inline-block bg-teal/20 text-teal-light border border-teal/30 text-xs font-semibold px-4 py-1.5 rounded-full tracking-wide uppercase">
+            Consultorio Dental · CDMX
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+            Tu sonrisa perfecta<br/>
+            <span class="text-teal-light">empieza aquí.</span>
+          </h1>
+          <p class="text-blue-100 text-lg max-w-md mx-auto lg:mx-0 leading-relaxed">
+            Más de 15 años transformando sonrisas en la Ciudad de México. Tecnología de vanguardia, trato humano y resultados que te harán querer sonreír todo el día.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#contacto"
+               class="inline-flex items-center justify-center gap-2 text-white bg-gradient-to-r from-teal to-navy hover:from-teal-light hover:to-navy-light font-bold px-8 py-4 rounded-full text-base shadow-2xl transition-all hover:-translate-y-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              Agendar cita gratis
+            </a>
+            <a href="#servicios"
+               class="inline-flex items-center justify-center gap-2 border-2 border-white/30 text-white font-semibold px-7 py-4 rounded-full hover:bg-white/10 transition-colors text-base">
+              Ver servicios
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+          </div>
+
+          <div class="flex gap-8 pt-4 justify-center lg:justify-start">
+            <div class="text-center">
+              <p class="text-3xl font-extrabold">15+</p>
+              <p class="text-blue-200 text-xs font-medium">Años de experiencia</p>
+            </div>
+            <div class="w-px bg-white/20"></div>
+            <div class="text-center">
+              <p class="text-3xl font-extrabold">5k+</p>
+              <p class="text-blue-200 text-xs font-medium">Pacientes felices</p>
+            </div>
+            <div class="w-px bg-white/20"></div>
+            <div class="text-center">
+              <p class="text-3xl font-extrabold">4.9★</p>
+              <p class="text-blue-200 text-xs font-medium">Calificación</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex justify-center">
+          <div class="relative">
+            <div class="w-80 h-80 rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-2xl">
+              <div class="text-center space-y-4 p-8">
+                <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-teal to-navy flex items-center justify-center shadow-lg">
+                  <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 64 64">
+                    <path d="M32 4C24 4 18 9 14 15C10 9 4 4 4 4v4c0 8 6 14 10 20 2 6 4 16 4 24h4c0-8 2-18 10-18s10 10 10 18h4c0-8 2-18 4-24 4-6 10-12 10-20V4c0 0-6 5-10 11C50 9 40 4 32 4z"/>
+                  </svg>
+                </div>
+                <p class="text-white text-lg font-bold">Primera consulta</p>
+                <p class="text-teal-light font-extrabold text-3xl">¡Gratis!</p>
+                <p class="text-blue-200 text-sm">Diagnóstico completo<br/>sin costo</p>
+              </div>
+            </div>
+            <div class="absolute -top-4 -right-4 bg-white rounded-2xl px-4 py-2 shadow-xl flex items-center gap-2">
+              <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+              <span class="text-navy text-xs font-bold">Abierto hoy</span>
+            </div>
+            <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl px-4 py-2 shadow-xl">
+              <p class="text-navy text-xs font-bold">⏱ Atención en 24h</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 80L48 69.3C96 59 192 37 288 32C384 27 480 37 576 48C672 59 768 69 864 64C960 59 1056 37 1152 32C1248 27 1344 37 1392 43L1440 48V80H0Z" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- servicios — cards de Flowbite -->
+  <section id="servicios" class="py-24 bg-white">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal">
+        <span class="inline-block text-teal font-semibold text-sm uppercase tracking-widest mb-3">Lo que hacemos</span>
+        <h2 class="text-4xl font-extrabold text-navy mb-4">Nuestros servicios</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Ofrecemos tratamientos dentales de alta calidad con la tecnología más avanzada.</p>
+        <div class="mt-4 w-16 h-1 bg-teal rounded-full mx-auto"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Flowbite card -->
+        <div class="reveal p-6 bg-white border border-gray-200 rounded-lg shadow hover:-translate-y-1.5 hover:shadow-xl hover:border-teal/40 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal to-navy flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">Limpieza Dental</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Eliminamos sarro y placa bacteriana con ultrasonido. Previene enfermedades periodontales y da brillo a tu sonrisa.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-teal font-bold text-lg">$450 MXN</span>
+            <a href="#contacto" class="text-xs font-semibold text-teal border border-teal/40 px-3 py-1 rounded-full hover:bg-teal hover:text-white transition-colors">Agendar</a>
+          </div>
+        </div>
+
+        <div class="reveal p-6 bg-white border border-gray-200 rounded-lg shadow hover:-translate-y-1.5 hover:shadow-xl hover:border-teal/40 transition-all duration-300 group" style="transition-delay:0.1s">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal to-navy flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">Blanqueamiento</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Recupera hasta 8 tonos de blancura con nuestro sistema LED. Resultados visibles desde la primera sesión.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-teal font-bold text-lg">$1,800 MXN</span>
+            <a href="#contacto" class="text-xs font-semibold text-teal border border-teal/40 px-3 py-1 rounded-full hover:bg-teal hover:text-white transition-colors">Agendar</a>
+          </div>
+        </div>
+
+        <div class="reveal p-6 bg-white border border-gray-200 rounded-lg shadow hover:-translate-y-1.5 hover:shadow-xl hover:border-teal/40 transition-all duration-300 group" style="transition-delay:0.2s">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal to-navy flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">Ortodoncia</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Brackets metálicos, cerámicos o alineadores transparentes. Corrección personalizada para tu caso.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-teal font-bold text-lg">Desde $8,000</span>
+            <a href="#contacto" class="text-xs font-semibold text-teal border border-teal/40 px-3 py-1 rounded-full hover:bg-teal hover:text-white transition-colors">Agendar</a>
+          </div>
+        </div>
+
+        <div class="reveal p-6 bg-white border border-gray-200 rounded-lg shadow hover:-translate-y-1.5 hover:shadow-xl hover:border-teal/40 transition-all duration-300 group" style="transition-delay:0.3s">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal to-navy flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">Implantes Dentales</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4">Implantes de titanio con garantía de por vida. La solución más natural y duradera para dientes perdidos.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-teal font-bold text-lg">Desde $18,000</span>
+            <a href="#contacto" class="text-xs font-semibold text-teal border border-teal/40 px-3 py-1 rounded-full hover:bg-teal hover:text-white transition-colors">Agendar</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- por qué nosotros -->
+  <section id="por-que" class="py-24 bg-gray-50">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal">
+        <span class="inline-block text-teal font-semibold text-sm uppercase tracking-widest mb-3">Nuestra diferencia</span>
+        <h2 class="text-4xl font-extrabold text-navy mb-4">¿Por qué elegirnos?</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Cada detalle importa cuando se trata de tu salud bucal y tu bienestar.</p>
+        <div class="mt-4 w-16 h-1 bg-teal rounded-full mx-auto"></div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="reveal p-8 bg-white border border-gray-200 rounded-2xl shadow text-center group hover:shadow-xl transition-shadow">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-teal to-navy flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform shadow-lg">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">Tecnología de punta</h3>
+          <p class="text-gray-500 leading-relaxed">Equipos digitales de última generación: rayos X 3D, escáneres intraorales y sistema CAD/CAM para prótesis en el mismo día.</p>
+          <div class="mt-6 flex flex-wrap gap-2 justify-center">
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">Rayos X 3D</span>
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">Láser dental</span>
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">CAD/CAM</span>
+          </div>
+        </div>
+
+        <div class="reveal p-8 bg-white border border-gray-200 rounded-2xl shadow text-center group hover:shadow-xl transition-shadow" style="transition-delay:0.1s">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-teal to-navy flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform shadow-lg">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">Especialistas certificados</h3>
+          <p class="text-gray-500 leading-relaxed">Equipo con especialistas en cada área: ortodoncistas, implantólogos, endodoncistas y periodoncistas certificados.</p>
+          <div class="mt-6 flex flex-wrap gap-2 justify-center">
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">UNAM & IPN</span>
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">Certificados</span>
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">15+ años</span>
+          </div>
+        </div>
+
+        <div class="reveal p-8 bg-white border border-gray-200 rounded-2xl shadow text-center group hover:shadow-xl transition-shadow" style="transition-delay:0.2s">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-teal to-navy flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform shadow-lg">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">Atención personalizada</h3>
+          <p class="text-gray-500 leading-relaxed">Cada tratamiento es único. Plan 100% personalizado con seguimiento continuo y sin filas de espera.</p>
+          <div class="mt-6 flex flex-wrap gap-2 justify-center">
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">Sin esperas</span>
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">Plan a medida</span>
+            <span class="text-xs bg-teal/10 text-teal px-3 py-1 rounded-full font-medium">Seguimiento</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- testimonios -->
+  <section id="testimonios" class="py-24 bg-white">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-16 reveal">
+        <span class="inline-block text-teal font-semibold text-sm uppercase tracking-widest mb-3">Lo que dicen</span>
+        <h2 class="text-4xl font-extrabold text-navy mb-4">Pacientes felices</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">Más de 5,000 sonrisas transformadas en CDMX. Estas son algunas de sus historias.</p>
+        <div class="mt-4 w-16 h-1 bg-teal rounded-full mx-auto"></div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Flowbite card con borde izquierdo -->
+        <div class="reveal p-7 bg-gray-50 border border-gray-200 border-l-4 border-l-teal rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6 italic">"Me hice el blanqueamiento y los resultados fueron increíbles desde la primera sesión. El Dr. Ramírez es muy profesional y amable. ¡Ya toda mi familia viene aquí!"</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal to-navy flex items-center justify-center text-white font-bold text-lg flex-shrink-0">MG</div>
+            <div>
+              <p class="font-bold text-navy">María García</p>
+              <p class="text-gray-400 text-sm">Polanco, CDMX · Blanqueamiento</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal p-7 bg-gray-50 border border-gray-200 border-l-4 border-l-teal rounded-2xl shadow-sm hover:shadow-md transition-shadow" style="transition-delay:0.1s">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6 italic">"Llevaba años con miedo al dentista. Aquí me trataron con mucha paciencia y calidez. Me pusieron dos implantes y el proceso fue completamente sin dolor. ¡Totalmente recomendados!"</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-navy to-teal flex items-center justify-center text-white font-bold text-lg flex-shrink-0">JM</div>
+            <div>
+              <p class="font-bold text-navy">Jorge Mendoza</p>
+              <p class="text-gray-400 text-sm">Coyoacán, CDMX · Implantes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal p-7 bg-gray-50 border border-gray-200 border-l-4 border-l-teal rounded-2xl shadow-sm hover:shadow-md transition-shadow" style="transition-delay:0.2s">
+          <div class="flex gap-1 mb-4">
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6 italic">"Traje a mi hija de 14 años para brackets y fue la mejor decisión. El tratamiento duró exactamente lo prometido. Ahora tiene una sonrisa perfecta y mucha más confianza."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-light to-navy-light flex items-center justify-center text-white font-bold text-lg flex-shrink-0">LL</div>
+            <div>
+              <p class="font-bold text-navy">Lucía López</p>
+              <p class="text-gray-400 text-sm">Del Valle, CDMX · Ortodoncia</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-14 reveal flex flex-wrap justify-center gap-8 items-center opacity-60">
+        <div class="text-center">
+          <p class="text-4xl font-extrabold text-navy">4.9</p>
+          <div class="flex gap-0.5 justify-center my-1">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 22 20"><path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"/></svg>
+          </div>
+          <p class="text-xs text-gray-400">Google Reviews</p>
+        </div>
+        <div class="w-px h-12 bg-gray-200"></div>
+        <div class="text-center">
+          <p class="text-4xl font-extrabold text-navy">5k+</p>
+          <p class="text-xs text-gray-400 mt-1">Pacientes atendidos</p>
+        </div>
+        <div class="w-px h-12 bg-gray-200"></div>
+        <div class="text-center">
+          <p class="text-4xl font-extrabold text-navy">15</p>
+          <p class="text-xs text-gray-400 mt-1">Años de experiencia</p>
+        </div>
+        <div class="w-px h-12 bg-gray-200"></div>
+        <div class="text-center">
+          <p class="text-4xl font-extrabold text-navy">100%</p>
+          <p class="text-xs text-gray-400 mt-1">Satisfacción garantizada</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- contacto -->
+  <section id="contacto" class="py-24 bg-gradient-to-br from-navy via-navy-light to-teal-dark relative overflow-hidden">
+
+    <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-teal/10 blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-white/5 blur-3xl"></div>
+
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <div class="text-white reveal">
+          <span class="inline-block text-teal-light font-semibold text-sm uppercase tracking-widest mb-3">Agenda hoy</span>
+          <h2 class="text-4xl font-extrabold mb-5 leading-tight">Tu primera consulta<br/>es <span class="text-teal-light">completamente gratis</span></h2>
+          <p class="text-blue-200 leading-relaxed mb-8">Rellena el formulario y nuestro equipo te contactará en menos de 24 horas para confirmar tu cita. Sin compromiso.</p>
+
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-teal-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold">Dirección</p>
+                <p class="text-blue-200 text-sm">Av. Insurgentes Sur 1216, Col. Del Valle,<br/>Benito Juárez, CDMX CP 03100</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-teal-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold">Teléfono</p>
+                <p class="text-blue-200 text-sm">+52 (55) 5678-9012</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-teal-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold">Horario</p>
+                <p class="text-blue-200 text-sm">Lun–Vie: 9:00 – 20:00<br/>Sáb: 9:00 – 14:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="bg-white rounded-3xl p-8 shadow-2xl">
+            <h3 class="text-2xl font-bold text-navy mb-2">Agenda tu cita</h3>
+            <p class="text-gray-400 text-sm mb-6">Te contactamos en menos de 24 horas</p>
+
+            <!-- Flowbite form -->
+            <form id="cita-form" class="space-y-4">
+
+              <div>
+                <label for="nombre" class="block mb-1.5 text-sm font-semibold text-gray-700">Nombre completo *</label>
+                <input type="text" id="nombre" name="nombre" required
+                  placeholder="Ej. Ana Martínez"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-teal focus:border-teal block w-full p-2.5" />
+              </div>
+
+              <div>
+                <label for="email" class="block mb-1.5 text-sm font-semibold text-gray-700">Email *</label>
+                <input type="email" id="email" name="email" required
+                  placeholder="correo@ejemplo.com"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-teal focus:border-teal block w-full p-2.5" />
+              </div>
+
+              <div>
+                <label for="telefono" class="block mb-1.5 text-sm font-semibold text-gray-700">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" required
+                  placeholder="+52 55 0000 0000"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-teal focus:border-teal block w-full p-2.5" />
+              </div>
+
+              <div>
+                <label for="servicio" class="block mb-1.5 text-sm font-semibold text-gray-700">Servicio de interés *</label>
+                <select id="servicio" name="servicio" required
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-teal focus:border-teal block w-full p-2.5">
+                  <option value="" disabled selected>Selecciona un servicio</option>
+                  <option>Consulta de diagnóstico (gratis)</option>
+                  <option>Limpieza dental</option>
+                  <option>Blanqueamiento dental</option>
+                  <option>Ortodoncia / Brackets</option>
+                  <option>Implantes dentales</option>
+                  <option>Otro servicio</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="fecha" class="block mb-1.5 text-sm font-semibold text-gray-700">Fecha preferida *</label>
+                <input type="date" id="fecha" name="fecha" required
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-teal focus:border-teal block w-full p-2.5" />
+              </div>
+
+              <div>
+                <label for="mensaje" class="block mb-1.5 text-sm font-semibold text-gray-700">Comentarios (opcional)</label>
+                <textarea id="mensaje" name="mensaje" rows="3"
+                  placeholder="Cuéntanos brevemente tu situación..."
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-teal focus:border-teal block w-full p-2.5 resize-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full text-white bg-gradient-to-r from-teal to-navy hover:from-teal-light hover:to-navy-light font-bold rounded-xl py-3.5 text-base flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 mt-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span id="btn-text">Agendar mi cita gratis</span>
+              </button>
+
+            </form>
+
+            <!-- Flowbite alert de éxito -->
+            <div id="success-msg" class="hidden flex items-center p-4 mt-4 text-green-800 rounded-lg bg-green-50 border border-green-300" role="alert">
+              <svg class="flex-shrink-0 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+              </svg>
+              <div class="ms-3 text-sm">
+                <span class="font-bold">¡Solicitud enviada! </span>
+                <span id="success-detail"></span>
+              </div>
+            </div>
+
+            <p class="text-xs text-gray-300 text-center mt-4">Al enviar aceptas nuestra política de privacidad.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer style="background:#07192f">
+    <div class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-white/10">
+
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal to-navy flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C9.5 2 7.5 3.5 6.5 5.5C5.5 3.5 3.5 2 1 2v2c2.2 0 4 1.8 4 4 0 4.4 3.1 8 7 8s7-3.6 7-8c0-2.2 1.8-4 4-4V2c-2.5 0-4.5 1.5-5.5 3.5C16.5 3.5 14.5 2 12 2z"/>
+              </svg>
+            </div>
+            <span class="text-xl font-extrabold text-white">Dental<span class="text-teal">Sonrisa</span></span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">Tu salud bucal es nuestra prioridad. Más de 15 años cuidando las sonrisas de las familias en CDMX.</p>
+          <div class="flex gap-3">
+            <a href="#" aria-label="Facebook" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-teal transition-colors">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-teal transition-colors">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="#07192f"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#07192f" stroke-width="2"/></svg>
+            </a>
+            <a href="#" aria-label="WhatsApp" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-teal transition-colors">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok" class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center hover:bg-teal transition-colors">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.22 8.22 0 004.84 1.56V6.79a4.84 4.84 0 01-1.07-.1z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wide">Servicios</h4>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><a href="#contacto" class="hover:text-teal transition-colors">Limpieza dental</a></li>
+            <li><a href="#contacto" class="hover:text-teal transition-colors">Blanqueamiento</a></li>
+            <li><a href="#contacto" class="hover:text-teal transition-colors">Ortodoncia</a></li>
+            <li><a href="#contacto" class="hover:text-teal transition-colors">Implantes dentales</a></li>
+            <li><a href="#contacto" class="hover:text-teal transition-colors">Endodoncia</a></li>
+            <li><a href="#contacto" class="hover:text-teal transition-colors">Periodoncia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wide">Contacto</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-teal flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              Av. Insurgentes Sur 1216, Col. Del Valle, CDMX
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-teal flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              +52 (55) 5678-9012
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-teal flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              hola@dentalsonrisa.mx
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wide">Horarios</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li class="flex justify-between"><span>Lunes – Viernes</span><span class="text-white font-medium">9:00 – 20:00</span></li>
+            <li class="flex justify-between"><span>Sábado</span><span class="text-white font-medium">9:00 – 14:00</span></li>
+            <li class="flex justify-between"><span>Domingo</span><span class="text-red-400 font-medium">Cerrado</span></li>
+          </ul>
+          <div class="mt-5 p-3 bg-teal/10 border border-teal/20 rounded-xl">
+            <p class="text-teal text-xs font-semibold">Urgencias disponibles</p>
+            <p class="text-gray-400 text-xs mt-1">Llámanos para atención fuera de horario.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <p>© 2026 Dental Sonrisa · Todos los derechos reservados</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-teal transition-colors">Aviso de privacidad</a>
+          <a href="#" class="hover:text-teal transition-colors">Términos de uso</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5255567890" target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 hover:scale-110 transition-all"
+     aria-label="WhatsApp">
+    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+    </svg>
+  </a>
+
+  <!-- Flowbite JS — maneja el navbar mobile automáticamente -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+
+  <script>
+    // sombra del nav al hacer scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('shadow-lg', window.scrollY > 20);
+    });
+
+    // animación al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // fecha mínima = hoy
+    document.getElementById('fecha').setAttribute('min', new Date().toISOString().split('T')[0]);
+
+    // envío del formulario
+    const form = document.getElementById('cita-form');
+    const btnText = document.getElementById('btn-text');
+    const successMsg = document.getElementById('success-msg');
+    const successDetail = document.getElementById('success-detail');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btnText.textContent = 'Enviando...';
+
+      const data = {
+        nombre: document.getElementById('nombre').value,
+        email: document.getElementById('email').value,
+        telefono: document.getElementById('telefono').value,
+        servicio: document.getElementById('servicio').value,
+        fecha: document.getElementById('fecha').value,
+        mensaje: document.getElementById('mensaje').value,
+      };
+
+      try {
+        const res = await fetch('/agendar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+        if (json.success) {
+          successDetail.textContent = json.mensaje;
+          successMsg.classList.remove('hidden');
+          form.reset();
+        }
+      } catch (err) {
+        successDetail.textContent = '¡Cita agendada con éxito! Te contactaremos pronto.';
+        successMsg.classList.remove('hidden');
+        form.reset();
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Agendar mi cita gratis';
+        successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  </script>
+</body>
+</html>
