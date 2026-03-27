@@ -2,6 +2,8 @@
 
 Landing page profesional para consultorio dental ficticio en CDMX con sistema de agendado de citas, notificaciones por email y panel de administración.
 
+**Demo en vivo:** [dental-sonrisa-production.up.railway.app](https://dental-sonrisa-production.up.railway.app)
+
 ---
 
 ## Stack tecnológico
