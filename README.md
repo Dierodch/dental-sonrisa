@@ -1,76 +1,58 @@
-# 🦷 Dental Sonrisa — Landing Page
+# Dental Sonrisa — Landing Page
 
-Landing page profesional para consultorio dental ficticio ubicado en CDMX, con sistema de agendado de citas, notificaciones por email y panel de administración.
-
----
-
-## 🚀 Demo
-
-> Puedes ver el proyecto en vivo en: **[enlace a tu deploy]**
+Landing page profesional para consultorio dental ficticio en CDMX con sistema de agendado de citas, notificaciones por email y panel de administración.
 
 ---
 
-## 📸 Screenshots
-
-| Landing | Formulario | Panel Admin |
-|---------|-----------|-------------|
-| ![hero](https://via.placeholder.com/300x180?text=Hero+Section) | ![form](https://via.placeholder.com/300x180?text=Formulario) | ![admin](https://via.placeholder.com/300x180?text=Admin+Dashboard) |
-
----
-
-## ✨ Funcionalidades
-
-- **Landing page completa** con 6 secciones: Hero, Servicios, Por qué elegirnos, Testimonios, Formulario de contacto y Footer
-- **Formulario de citas** con validación en frontend y backend
-- **Persistencia de datos** — las citas se guardan en un archivo `citas.json`
-- **Notificaciones por email** — al agendar, se envía automáticamente:
-  - Un email al consultorio con los datos de la cita
-  - Un email de confirmación al paciente
-- **Panel de administración** protegido con contraseña:
-  - Estadísticas: total de citas, citas del día, servicio más solicitado
-  - Tabla con todas las citas, búsqueda en tiempo real y filtro por servicio
-  - Eliminación de citas con modal de confirmación
-- **100% responsive** — mobile first con Tailwind CSS
-- **Animaciones al hacer scroll** con IntersectionObserver
-- Botón flotante de WhatsApp
-
----
-
-## 🛠️ Stack tecnológico
+## Stack tecnológico
 
 | Tecnología | Uso |
 |-----------|-----|
 | **Node.js** | Entorno de ejecución |
-| **Express** | Servidor web y rutas API |
+| **Express** | Servidor web y API REST |
+| **PostgreSQL** | Base de datos relacional |
 | **Nodemailer** | Envío de emails con Gmail |
 | **express-session** | Autenticación del panel admin |
-| **dotenv** | Variables de entorno |
 | **Tailwind CSS** (CDN) | Estilos y utilidades |
-| **Flowbite** (CDN) | Componentes UI (navbar, cards, forms, alerts) |
+| **Flowbite** (CDN) | Componentes UI |
 | **Vanilla JS** | Lógica del frontend |
 
 ---
 
-## 📁 Estructura del proyecto
+## Funcionalidades
+
+- Landing page con Hero, Servicios, Testimonios y Formulario de contacto
+- Formulario de citas con validación en frontend y backend
+- Citas guardadas en **PostgreSQL** (persisten entre reinicios del servidor)
+- Emails automáticos al agendar: uno al consultorio y uno de confirmación al paciente
+- Panel de administración protegido con contraseña:
+  - Estadísticas en tiempo real (total, citas del día, servicio más solicitado)
+  - Tabla con búsqueda y filtro por servicio
+  - Eliminación de citas con confirmación
+- 100% responsive con Tailwind CSS
+
+---
+
+## Estructura del proyecto
 
 ```
 landing-dental/
 ├── public/
-│   └── index.html        # Landing page principal
+│   └── index.html        # Landing page
 ├── views/
-│   ├── login.html        # Login del panel admin
-│   └── admin.html        # Dashboard de administración
-├── server.js             # Servidor Express + API
-├── citas.json            # Base de datos (generado automáticamente)
-├── .env                  # Variables de entorno (no subir a git)
-├── .env.example          # Plantilla de variables de entorno
-├── .gitignore
+│   ├── login.html        # Login del admin
+│   └── admin.html        # Dashboard
+├── db.js                 # Conexión PostgreSQL y migración
+├── server.js             # Servidor Express + rutas API
+├── .env                  # Variables de entorno (no incluido en git)
+├── .env.example          # Plantilla de variables
+├── railway.json          # Configuración de deploy
 └── package.json
 ```
 
 ---
 
-## ⚙️ Instalación y uso local
+## Instalación local
 
 ### 1. Clona el repositorio
 
@@ -91,79 +73,88 @@ npm install
 cp .env.example .env
 ```
 
-Edita el archivo `.env` con tus datos:
+Edita el `.env`:
 
 ```env
 PORT=3000
-ADMIN_PASSWORD=tu_contraseña_segura
+DATABASE_URL=postgresql://usuario:password@localhost:5432/dental_sonrisa
+ADMIN_PASSWORD=tu_contraseña
 SESSION_SECRET=cualquier-cadena-larga-aleatoria
-
-EMAIL_USER=tu_correo@gmail.com
-EMAIL_PASS=xxxx-xxxx-xxxx-xxxx
-EMAIL_DESTINO=correo_del_consultorio@gmail.com
 ```
 
-> **Nota sobre EMAIL_PASS:** No es tu contraseña de Gmail. Debes generar una **Contraseña de Aplicación**:
-> Google Account → Seguridad → Verificación en 2 pasos → Contraseñas de aplicaciones
+### 4. Crea la base de datos local
 
-### 4. Inicia el servidor
+Necesitas PostgreSQL instalado. La tabla se crea automáticamente al iniciar el servidor.
 
 ```bash
-# Producción
-npm start
-
-# Desarrollo (recarga automática)
-npm run dev
+psql -U postgres -c "CREATE DATABASE dental_sonrisa;"
 ```
 
-### 5. Abre en el navegador
+### 5. Inicia el servidor
 
-| URL | Descripción |
-|-----|-------------|
-| `http://localhost:3000` | Landing page |
-| `http://localhost:3000/admin` | Panel de administración |
-
----
-
-## 🔐 Panel de administración
-
-1. Ve a `http://localhost:3000/admin`
-2. Ingresa la contraseña definida en `ADMIN_PASSWORD` de tu `.env`
-3. La sesión dura 4 horas
-
-Desde el panel puedes:
-- Ver todas las citas recibidas
-- Buscar por nombre, email o servicio
-- Filtrar por tipo de servicio
-- Eliminar citas
+```bash
+npm start        # producción
+npm run dev      # desarrollo con recarga automática
+```
 
 ---
 
-## 🌐 Deploy en Railway (gratis)
+## Deploy en Railway
 
-1. Crea una cuenta en [railway.app](https://railway.app)
-2. Conecta tu repositorio de GitHub
-3. Railway detecta automáticamente que es un proyecto Node.js
-4. En la sección **Variables**, agrega todas las variables de tu `.env`
-5. Railway genera una URL pública automáticamente
+Railway es la forma más sencilla de desplegar este proyecto con base de datos incluida.
+
+### 1. Crea el proyecto
+
+1. Entra a [railway.app](https://railway.app) y crea una cuenta
+2. New Project → **Deploy from GitHub repo**
+3. Selecciona el repositorio `dental-sonrisa`
+
+### 2. Agrega PostgreSQL
+
+1. En tu proyecto de Railway: **New** → **Database** → **PostgreSQL**
+2. Railway crea la base de datos y agrega `DATABASE_URL` automáticamente a tus variables
+
+### 3. Configura las variables de entorno
+
+En Railway → pestaña **Variables**, agrega:
+
+| Variable | Valor |
+|----------|-------|
+| `ADMIN_PASSWORD` | contraseña segura |
+| `SESSION_SECRET` | cadena larga aleatoria |
+
+Las variables `DATABASE_URL` y `PORT` las genera Railway solo.
+
+### 4. Listo
+
+Railway genera una URL pública automáticamente. Puedes verla en **Settings → Domains**.
 
 ---
 
-## 📄 Variables de entorno
+## Variables de entorno
 
 | Variable | Requerida | Descripción |
 |----------|-----------|-------------|
-| `PORT` | No | Puerto del servidor (default: 3000) |
+| `DATABASE_URL` | Sí | URL de conexión a PostgreSQL |
 | `ADMIN_PASSWORD` | Sí | Contraseña del panel admin |
 | `SESSION_SECRET` | Sí | Secreto para firmar las sesiones |
-| `EMAIL_USER` | No | Correo Gmail para enviar notificaciones |
+| `PORT` | No | Puerto del servidor (default: 3000) |
+| `EMAIL_USER` | No | Correo Gmail para notificaciones |
 | `EMAIL_PASS` | No | Contraseña de aplicación de Gmail |
 | `EMAIL_DESTINO` | No | Correo del consultorio que recibe las citas |
 
-> Si no configuras las variables de email, el sistema funciona igual pero sin enviar correos.
+> Si no configuras las variables de email el sistema funciona igual, solo sin envío de correos.
 
 ---
 
-## 📝 Licencia
+## Panel de administración
 
-MIT — libre para uso personal y comercial.
+- URL: `/admin`
+- Contraseña: definida en `ADMIN_PASSWORD`
+- Sesión de 4 horas
+
+---
+
+## Licencia
+
+MIT
